@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Strangr</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0F172A;
+            --card-bg: #1E293B;
+            --primary: #22D3EE;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top right, rgba(34, 211, 238, 0.1), transparent 40%);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            max-width: 1000px;
+            width: 90%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Left Side - Content */
+        .content-side {
+            padding: 60px;
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Right Side - Login */
+        .login-side {
+            padding: 60px;
+            flex: 1;
+            background: rgba(15, 23, 42, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            background: rgba(34, 211, 238, 0.1);
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .login-sub {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .google {
+            background-color: #DB4437;
+        }
+
+        .facebook {
+            background-color: #4267B2;
+        }
+
+        .snapchat {
+            background-color: #FFFC00;
+            color: black;
+        }
+
+        .disclaimer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .logo-small {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                width: 95%;
+            }
+
+            .content-side {
+                padding: 40px;
+                text-align: center;
+            }
+
+            .features {
+                justify-content: center;
+            }
+
+            .feature-item {
+                justify-content: center;
+            }
+
+            .login-side {
+                padding: 40px;
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Icons */
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Content Side -->
+        <div class="content-side">
+            <div class="logo-small">Strangr</div>
+            <h1>Talk to<br><span>Strangers.</span><br>Instantly.</h1>
+            <p class="tagline">Sign up today and meet new people from around the world through secure, random video
+                chat.</p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">📹</span> 1-to-1 Video
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span> Instant Match
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span> Secure Login
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌍</span> Global Users
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Side -->
+        <div class="login-side">
+            <div class="login-title">Get Started</div>
+            <div class="login-sub">Sign in to start your journey</div>
+
+            <a href="/auth/google" class="auth-btn google">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .533 5.333.533 12S5.867 24 12.48 24c3.44 0 6.013-1.133 8.053-3.24 2.08-2.16 2.72-5.187 2.72-7.613 0-.747-.08-1.467-.213-2.147h-10.56z" />
+                </svg>
+                Continue with Google
+            </a>
+            <a href="/auth/facebook" class="auth-btn facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                Continue with Facebook
+            </a>
+            <a href="/auth/snapchat" class="auth-btn snapchat">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12.006 2.04c-5.18 0-6.26 2.68-6.32 2.82-.44 2.1 1.48 4.7 1.48 4.7s-.46 1.48-.68 1.94c-.66.24-2.22.46-2.92.54-1.28.18-1.9 1.14-1.92 1.44-.06.7 1.3 1.04 1.3 1.04S2.826 15.6 2.966 16.94c.04.4.92 1.96 4.3 1.82 0 0 .5.3 1.72.76.68.22 1.74.34 3.02.34 1.28 0 2.34-.12 3.02-.34 1.22-.46 1.72-.76 1.72-.76 3.38.14 4.26-1.42 4.3-1.82.14-1.34.02-2.42.02-2.42s1.36-.34 1.3-1.04c-.02-.3-.64-1.26-1.92-1.44-.7-.08-2.26-.3-2.92-.54-.22-.46-.68-1.94-.68-1.94s1.92-2.6 1.48-4.7c-.06-.14-1.14-2.82-6.32-2.82z" />
+                </svg>
+                Continue with Snapchat
+            </a>
+
+            <div class="disclaimer">
+                By signing in, you agree to our Terms of Service and Privacy Policy.
+                We do not post anything to your social accounts.
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

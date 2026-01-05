@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Strangr - Global Random Video Chat</title>
+
+    <!-- SEO & Metadata -->
+    <meta name="description"
+        content="Free online video chat with strangers worldwide. Talk to people from different countries instantly. No login required for guest access.">
+    <meta name="keywords"
+        content="random video chat, talk to strangers, omegle alternative, global chat, video dating, meet new people">
+    <meta name="author" content="Strangr Team">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://strangr.chat/">
+    <meta property="og:title" content="Strangr - Join the Global Video Chat">
+    <meta property="og:description" content="Connect instantly with strangers worldwide. Safe, anonymous, and fun.">
+    <meta property="og:image" content="https://strangr.chat/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://strangr.chat/">
+    <meta property="twitter:title" content="Strangr - Global Random Chat">
+    <meta property="twitter:description" content="Meet updated people globally. Instant video connection.">
+    <meta property="twitter:image" content="https://strangr.chat/og-image.jpg">
+
+    <!-- Hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://strangr.chat/" />
+    <link rel="alternate" hreflang="en-us" href="https://strangr.chat/" />
+    <link rel="alternate" hreflang="en-in" href="https://strangr.chat/" />
+    <link rel="alternate" hreflang="en-gb" href="https://strangr.chat/" />
+    <link rel="alternate" hreflang="x-default" href="https://strangr.chat/" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>⚡</span> STRANGR
+        </div>
+
+        <div class="nav-controls">
+            <!-- New: Message Icon -->
+            <button class="nav-icon-btn" id="nav-msg-btn" title="Messages">
+                💬 <span class="dot-indicator"></span>
+            </button>
+
+            <!-- Profile Container -->
+            <div class="profile-container">
+                <div class="user-profile-pill" id="profile-pill">
+                    <img src="https://via.placeholder.com/40" class="user-avatar" id="header-avatar">
+                    <span class="user-name" id="header-name">You</span>
+                    <span id="header-badge" class="premium-badge hidden">👑</span>
+                    <span style="font-size:0.8rem">▼</span>
+                </div>
+
+                <!-- DROPDOWN -->
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div class="dropdown-item" id="open-edit-profile">
+                        👤 Edit Profile
+                    </div>
+                    <div class="dropdown-item highlight" id="open-upgrade">
+                        ⭐ Upgrade to PRO
+                    </div>
+                    <div class="dropdown-item danger" onclick="window.location.href='/logout'">
+                        🚪 Logout
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MESSAGES PANEL -->
+    <div id="messages-panel" class="messages-panel">
+        <div class="panel-header">
+            <h3>Messages</h3>
+            <button id="close-messages" class="close-btn" style="font-size:1.2rem;">×</button>
+        </div>
+        <div class="panel-body">
+            <p class="empty-state">No new messages</p>
+        </div>
+    </div>
+
+    <!-- UPGRADE PREMIUM MODAL -->
+    <div id="upgrade-modal" class="modal-overlay">
+        <div class="modal-content premium-modal">
+            <div class="modal-header">
+                <h3 class="modal-title premium-text">Upgrade to Elite 👑</h3>
+                <button class="close-btn" id="close-upgrade">×</button>
+            </div>
+
+            <p style="color:#aaa; text-align:center; margin-bottom:20px;">
+                Unlock gender filtering, priority matching, and exclusive badges.
+            </p>
+
+            <div class="plans-grid">
+                <!-- PLUS -->
+                <div class="plan-card">
+                    <div class="plan-name">PLUS</div>
+                    <div class="plan-price">₹99<span style="font-size:0.8rem">/week</span></div>
+                    <ul class="plan-features">
+                        <li>✅ Gender Filter</li>
+                        <li>✅ 7 Days Access</li>
+                    </ul>
+                    <button class="plan-btn" onclick="buyPlan('plus')">Choose Plus</button>
+                </div>
+
+                <!-- PRO (Highlighted) -->
+                <div class="plan-card featured">
+                    <div class="plan-badge">MOST POPULAR</div>
+                    <div class="plan-name">PRO</div>
+                    <div class="plan-price">₹299<span style="font-size:0.8rem">/month</span></div>
+                    <ul class="plan-features">
+                        <li>✅ Gender Filter</li>
+                        <li>✅ Priority Match</li>
+                        <li>✅ Profile Badge</li>
+                    </ul>
+                    <button class="plan-btn featured-btn" onclick="buyPlan('pro')">Choose Pro</button>
+                </div>
+
+                <!-- ELITE -->
+                <div class="plan-card">
+                    <div class="plan-name">ELITE</div>
+                    <div class="plan-price">₹799<span style="font-size:0.8rem">/year</span></div>
+                    <ul class="plan-features">
+                        <li>✅ Best Value</li>
+                        <li>✅ All Features</li>
+                    </ul>
+                    <button class="plan-btn" onclick="buyPlan('elite')">Choose Elite</button>
+                </div>
+            </div>
+
+            <div class="payment-trust">
+                🔒 Secure payment via Stripe / Razorpay
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL (UPDATED WITH PHOTO) -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Profile</h3>
+                <button class="close-btn" id="close-modal">×</button>
+            </div>
+
+            <div style="text-align:center; margin-bottom:20px;">
+                <div style="position:relative; width:80px; height:80px; margin:0 auto 10px;">
+                    <img src="https://via.placeholder.com/80" id="preview-avatar"
+                        style="width:100%; height:100%; border-radius:50%; object-fit:cover; border:2px solid #333;">
+                    <label for="avatar-input"
+                        style="position:absolute; bottom:0; right:0; background:var(--neon-cyan); width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.2rem; border:2px solid #18181C;">📷</label>
+                </div>
+                <!-- Hidden file input -->
+                <input type="file" id="avatar-input" accept="image/*" style="display:none;">
+            </div>
+
+            <div class="edit-form-group">
+                <label class="edit-label">Display Name</label>
+                <input type="text" id="edit-name" class="edit-input" placeholder="Your Name">
+            </div>
+
+            <div class="edit-form-group">
+                <label class="edit-label">Age (18+)</label>
+                <input type="number" id="edit-age" class="edit-input" placeholder="21" min="18">
+            </div>
+
+            <button class="save-btn" id="save-profile-btn">Save Changes</button>
+        </div>
+    </div>
+
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+
+        <!-- LANDING VIEW -->
+        <section id="home-view">
+            <div class="hero-background"></div>
+
+            <div class="hero-section">
+                <!-- HEADLINE -->
+                <h1 class="headline">
+                    Meet <span class="highlight">Awesome</span> People.<br>
+                    Right Now.
+                </h1>
+
+                <!-- CONTROL PANEL (GLASS CARD) -->
+                <div class="control-panel-card">
+
+                    <!-- Gender -->
+                    <div class="panel-row">
+                        <span class="panel-label">
+                            🧑 I want to meet
+                            <span class="premium-tag">PRO</span>
+                        </span>
+                        <div class="toggle-group" id="gender-toggles">
+                            <button class="toggle-btn" data-val="male">Men</button>
+                            <button class="toggle-btn" data-val="female">Women</button>
+                            <button class="toggle-btn active" data-val="everyone">Everyone</button>
+                        </div>
+                    </div>
+
+                    <!-- Region -->
+                    <div class="panel-row">
+                        <span class="panel-label">🌍 Region</span>
+                        <select class="geo-select" id="country-select">
+                            <option value="GLOBAL">Global (Worldwide)</option>
+                            <option value="US">USA & Canada</option>
+                            <option value="IN">India</option>
+                            <option value="EU">Europe</option>
+                        </select>
+                    </div>
+
+                    <!-- Mode Removed (Forced Video) -->
+                    <div style="text-align:center; font-size:0.9rem; color:#aaa; margin-top:5px;">
+                        📹 Video Chat Only
+                    </div>
+
+                    <!-- ACTION BUTTON -->
+                    <button id="start-btn" class="start-match-btn">START VIDEO CHAT</button>
+
+                    <p style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-top:10px;">
+                        By clicking Start, you agree to our Terms & Safety Policy.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SPACED FEATURES GRID - REMOVED TEXT MODE CARD -->
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Instant Match</div>
+                    <p class="feature-desc">Tap once and get connected. No waiting rooms, just pure speed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Safe & Secure</div>
+                    <p class="feature-desc">Community moderated. Report and block controls available.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👑</div>
+                    <div class="feature-title">Premium Access</div>
+                    <p class="feature-desc">Upgrade to filter matches by gender and region.</p>
+                </div>
+            </div>
+
+        </section> <!-- End Home -->
+
+    </div> <!-- End App Container -->
+
+
+    <!-- CHAT VIEW OVERLAY (Hidden by default) -->
+    <section id="chat-view">
+
+        <div class="video-stage">
+            <div class="remote-video-container">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <!-- Overlay Info -->
+                <div style="position:absolute; top:20px; left:20px; text-shadow:0 2px 4px black; z-index:10;">
+                    <h3 id="peer-name">Stranger</h3>
+                    <div style="opacity:0.8; font-size:0.9rem;">From Global</div>
+                </div>
+            </div>
+
+            <div class="local-pip">
+                <video id="localVideo" autoplay playsinline muted></video>
+            </div>
+        </div>
+
+        <div class="chat-sidebar">
+            <div class="chat-messages" id="chat-messages">
+                <div style="text-align:center; color:#555; font-size:0.8rem; margin-top:20px;">
+                    Connected! Say Hello 👋
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form" style="display:flex; gap:10px;">
+                    <input type="text" id="msg-input" class="edit-input" placeholder="Type message..."
+                        autocomplete="off">
+                    <button type="submit"
+                        style="background:var(--neon-cyan); border:none; width:46px; border-radius:12px; font-weight:bold;">➤</button>
+                </form>
+
+                <div class="chat-actions">
+                    <button id="next-btn"
+                        style="flex:1; height:48px; background:white; color:black; font-weight:800; border:none; border-radius:12px; cursor:pointer;">
+                        NEXT MATCH →
+                    </button>
+                    <button id="stop-btn"
+                        style="width:48px; background:#222; border:1px solid #333; color:white; border-radius:12px; cursor:pointer;">🛑</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Hidden Logic Elements -->
+    <div id="status-overlay" class="hidden"></div>
+    <div id="status-text"></div>
+
+</body>
+
+</html>
